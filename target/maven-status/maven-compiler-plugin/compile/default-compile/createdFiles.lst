@@ -1,0 +1,6 @@
+io\camunda\connector\MyConnectorRequest.class
+io\camunda\connector\Authentication.class
+io\camunda\connector\MyConnectorResult.class
+io\camunda\connector\MyConnectorFunction.class
+io\camunda\connector\MyConnectorFunction$1.class
+io\camunda\connector\HeadersJsonDeserializer.class

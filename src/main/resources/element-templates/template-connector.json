@@ -1,0 +1,133 @@
+{
+  "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+  "name": "HTTP JSON Connector",
+  "id": "io.camunda:custom-http-json",
+  "description": "A high-performance connector for CRUD HTTP requests with JSON payloads and headers, built for Camunda 8.8 using Java 21.",
+  "icon": {
+    "contents": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22' fill='none'%3E%3Ccircle cx='11' cy='11' r='9' fill='%23666666'/%3E%3Ctext x='6.5' y='15' fill='white' style='font-family: Arial; font-size: 10px; font-weight: bold;'%3EHTTP%3C/text%3E%3C/svg%3E"
+  },
+  "appliesTo": ["bpmn:ServiceTask"],
+  "properties": [
+    {
+      "type": "Hidden",
+      "value": "io.camunda:custom-http-json:1",
+      "binding": {
+        "type": "zeebe:taskDefinition",
+        "property": "type"
+      }
+    },
+    {
+      "id": "url",
+      "label": "URL",
+      "description": "The URL to send the request to (e.g., https://api.example.com/resource)",
+      "type": "String",
+      "feel": "required",
+      "binding": {
+        "name": "url",
+        "type": "zeebe:input"
+      },
+      "constraints": {
+        "notEmpty": true
+      }
+    },
+    {
+      "id": "method",
+      "label": "Method",
+      "description": "HTTP method for CRUD operations",
+      "type": "Dropdown",
+      "value": "GET",
+      "binding": {
+        "name": "method",
+        "type": "zeebe:input"
+      },
+      "choices": [
+        {"name": "GET (Read)", "value": "GET"},
+        {"name": "POST (Create)", "value": "POST"},
+        {"name": "PUT (Update)", "value": "PUT"},
+        {"name": "DELETE (Delete)", "value": "DELETE"}
+      ]
+    },
+    {
+      "id": "headers",
+      "label": "Headers",
+      "description": "JSON object with request headers as a string (e.g., {\"Content-Type\": \"application/json\", \"Authorization\": \"Bearer token\"})",
+      "type": "Text",
+      "feel": "optional",
+      "optional": true,
+      "value": "{}",
+      "binding": {
+        "name": "headers",
+        "type": "zeebe:input"
+      }
+    },
+    {
+      "id": "body",
+      "label": "Body",
+      "description": "JSON payload for POST/PUT requests (e.g., {\"key\": \"value\"})",
+      "type": "Text",
+      "feel": "optional",
+      "optional": true,
+      "binding": {
+        "name": "body",
+        "type": "zeebe:input"
+      },
+      "condition": {
+        "property": "method",
+        "oneOf": ["POST", "PUT"]
+      }
+    },
+    {
+      "id": "authentication",
+      "label": "Authentication",
+      "description": "Authentication details as JSON (e.g., {\"type\": \"basic\", \"username\": \"user\", \"password\": \"pass\"})",
+      "type": "Text",
+      "feel": "optional",
+      "optional": true,
+      "binding": {
+        "name": "authentication",
+        "type": "zeebe:input"
+      }
+    },
+    {
+      "id": "timeout",
+      "label": "Timeout (ms)",
+      "description": "Request timeout in milliseconds (default: 30000)",
+      "type": "Number",
+      "optional": true,
+      "value": 30000,
+      "binding": {
+        "name": "timeout",
+        "type": "zeebe:input"
+      }
+    },
+    {
+      "label": "Result Variable",
+      "description": "Name of variable to store the response in",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:taskHeader",
+        "key": "resultVariable"
+      }
+    },
+    {
+      "label": "Result Expression",
+      "description": "Expression to map response into process variables (e.g., {\"status\": response.statusCode, \"data\": response.body})",
+      "type": "Text",
+      "feel": "required",
+      "binding": {
+        "type": "zeebe:taskHeader",
+        "key": "resultExpression"
+      }
+    },
+    {
+      "label": "Error Expression",
+      "description": "Expression to define BPMN Errors to throw on failure (e.g., {\"HTTP_ERROR\": response.statusCode >= 400})",
+      "type": "Text",
+      "feel": "required",
+      "binding": {
+        "type": "zeebe:taskHeader",
+        "key": "errorExpression"
+      }
+    }
+  ]
+}
